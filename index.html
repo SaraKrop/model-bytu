@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Model bytu</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f6fd9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Model bytu"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f6fd9"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Model bytu"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Interaktivní 3D model a půdorys bytu ve čtyřech verzích: prázdný byt, současný stav, plán přestavby a návrh s novým nábytkem. Nábytek lze vybírat, posouvat, otáčet, přidávat a odebírat. Svěží modrý plánovač interiéru podobný jednoduchým aplikacím na návrh bytu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f7fc,#0c131d);--card:light-dark(#fff,#142030);--ink:light-dark(#10203a,#e6eefa);--mut:light-dark(#5a6b85,#93a5c0);--acc:light-dark(#1f5fd6,#5b9bff);--acc2:light-dark(#e6efff,#1b2d4a);--line:light-dark(#dbe5f2,#22324a);--stage:light-dark(#e3ecf7,#0f1928)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f3f7fc,#0c131d);--card:light-dark(#fff,#142030);--ink:light-dark(#10203a,#e6eefa);--mut:light-dark(#5a6b85,#93a5c0);--acc:light-dark(#1f5fd6,#5b9bff);--acc2:light-dark(#e6efff,#1b2d4a);--line:light-dark(#dbe5f2,#22324a);--stage:light-dark(#e3ecf7,#0f1928)}
+
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1080px;margin:0 auto;padding:0 12px 64px}
@@ -212,7 +212,7 @@ const {data,error}=await fetchRows(PIN);if(error){if(/bad pin/.test(error.messag
 const softLoad=()=>{clearTimeout(loadT);loadT=setTimeout(loadAll,350)};
 function startSync(){if(!SB||chan)return;chan=SB.channel('byt-sync');chan.on('broadcast',{event:'changed'},softLoad).subscribe();setInterval(()=>{if(!document.hidden)loadAll()},60000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PIN)loadAll()});
-const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const dark=()=>false;
 const cm=v=>Math.round(v*100);
 const roomAt=(x,y)=>(ROOMS.find(r=>x>=r.x1&&x<r.x2&&y>=r.y1&&y<r.y2)||{n:'—'}).n;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
