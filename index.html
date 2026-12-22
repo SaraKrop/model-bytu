@@ -247,7 +247,7 @@ if(it.kind==='mirror'){g2.fillStyle=it.accent;g2.fillRect(-w/2,d/2-.07*S,w,.07*S
 else{g2.beginPath();if(rd)g2.ellipse(0,0,w/2,d/2,0,0,7);else g2.roundRect?g2.roundRect(-w/2,-d/2,w,d,it.kind==='dogbed'?d*.2:2):g2.rect(-w/2,-d/2,w,d);g2.fill();g2.stroke()}
 if(it.kind==='sofa'||it.kind==='armchair'||it.kind==='chair'){g2.fillStyle='rgba(0,0,0,.16)';g2.fillRect(-w/2,-d/2,w,d*.22)}
 if(it.kind==='bed'){g2.fillStyle=it.accent;g2.fillRect(-w/2+3,-d/2+3,w-6,d-6);g2.fillStyle='#EAE3D6';g2.fillRect(-w/2+3,-d/2+3,w-6,d*.6)}
-if(it.kind==='palletbed'){const mw=1.6*S,md=2.0*S,mx=w/2-mw,my=d/2-.15*S-md;g2.fillStyle='#8E9095';g2.fillRect(mx+2,my,mw-4,md);g2.fillStyle='#C9534C';g2.fillRect(mx+3,my+2,mw/2-4,md*.55);g2.fillStyle='#E3E6E9';g2.fillRect(mx+mw/2+1,my+2,mw/2-4,md*.55);g2.fillStyle='#F2EEE8';g2.fillRect(mx+6,d/2-.15*S-.45*S,mw/2-10,.3*S);g2.fillRect(mx+mw/2+4,d/2-.15*S-.45*S,mw/2-10,.3*S);g2.fillStyle='#A8814F';g2.fillRect(-w/2,d/2-.15*S,w,.15*S);g2.strokeStyle='rgba(0,0,0,.25)';g2.strokeRect(-w/2,d/2-.95*S,w-mw,.8*S)}
+if(it.kind==='palletbed'){const mw=1.6*S,md=2.0*S,mx=-mw/2,my=d/2-.12*S-md,sw=(w-mw)/2;g2.fillStyle='#8E9095';g2.fillRect(mx+2,my,mw-4,md);g2.fillStyle='#C9534C';g2.fillRect(mx+3,my+2,mw/2-4,md*.55);g2.fillStyle='#E3E6E9';g2.fillRect(1,my+2,mw/2-4,md*.55);g2.fillStyle='#F2EEE8';g2.fillRect(mx+6,d/2-.12*S-.45*S,mw/2-10,.3*S);g2.fillRect(4,d/2-.12*S-.45*S,mw/2-10,.3*S);g2.fillStyle='#A8814F';g2.fillRect(-w/2,d/2-.12*S,w,.12*S);g2.strokeStyle='rgba(0,0,0,.25)';g2.strokeRect(-w/2,d/2-.92*S,sw,.8*S);g2.strokeRect(w/2-sw,d/2-.92*S,sw,.8*S)}
 if(it.kind==='dogbed'){g2.fillStyle=it.accent;g2.fillRect(-w/2+.1*S,-d/2+.1*S,w-.2*S,d-.2*S)}
 if(it.kind==='drawers'||it.kind==='tallcab'){g2.strokeStyle=it.accent;g2.lineWidth=3;g2.strokeRect(-w/2+1.5,-d/2+1.5,w-3,d-3)}
 if(it.kind==='tvshelf'){g2.fillStyle=it.accent;g2.fillRect(-w*.4,d/2-d*.35,w*.8,d*.18)}
@@ -334,14 +334,15 @@ switch(it.kind){
 case'sofa':B(g,0,.11,.08,w-.44,d-.22,.36,c);B(g,0,-(d/2-.11),.08,w,.22,h-.08,c);[-1,1].forEach(s=>B(g,s*(w/2-.11),0,.08,.22,d,.5,c));legs(g,w,d,.08,.05,'#cdbfa8',.08);B(g,-w/2+.5,-d/2+.33,.44,.42,.14,.36,a);break;
 case'armchair':B(g,0,.08,.12,w-.36,d-.2,.32,c);B(g,0,-(d/2-.1),.12,w,.2,h-.12,c);[-1,1].forEach(s=>B(g,s*(w/2-.09),.04,.12,.18,d-.08,.5,c));legs(g,w,d,.12,.05,'#2b2b2b',.08);B(g,.12,.08,.44,.42,.46,.06,a);break;
 case'bed':B(g,0,0,.05,w,d,.28,c);B(g,0,d/2-.05,0,w,.1,h,c);B(g,0,-.03,.33,w-.1,d-.2,.22,a);B(g,0,-d*.14,.55,w-.06,d*.6,.07,'#EAE3D6');[-1,1].forEach(s=>B(g,s*w/4,d/2-.3,.55,w/2-.14,.36,.12,'#F2ECE2'));break;
-case'palletbed':{const pw=c,pd='#A8814F',mw=1.6,md=2.0,mx=w/2-mw/2,my=d/2-.15-md/2;
+case'palletbed':{const pw=c,pd='#A8814F',mw=1.6,md=2.0,mx=0,my=d/2-.12-md/2,HB=.12;
 const pallet=(cx,cy,pw2,pd2,z,hh)=>{[-1,0,1].forEach(i=>[-1,0,1].forEach(j=>B(g,cx+i*(pw2/2-.06),cy+j*(pd2/2-.06),z,.1,.1,hh-.03,pd)));for(let k=0;k<7;k++)B(g,cx-pw2/2+.06+k*(pw2-.12)/6,cy,z+hh-.03,.1,pd2,.025,pw)};
-pallet(mx,my-md/4,mw,md/2,0,.14);pallet(mx,my+md/4,mw,md/2,0,.14);pallet(mx,my-md/4,mw,md/2,.14,.14);pallet(mx,my+md/4,mw,md/2,.14,.14);
-const nw=w-mw;if(nw>.3){const nx=-w/2+nw/2,ny=d/2-.15-.4;pallet(nx,ny,nw,.8,0,.14);pallet(nx,ny,nw,.8,.14,.14);pallet(nx,ny,nw,.8,.28,.14)}
-B(g,mx,my,.28,mw,md,.2,'#8E9095');B(g,mx+mw/4,my-.25,.48,mw/2-.02,md*.6,.06,'#E3E6E9').material=cvTex('ben',ben);B(g,mx-mw/4,my-.25,.48,mw/2-.02,md*.6,.06,'#C9534C').material=cvTex('jack',jack);
-[-1,1].forEach(s=>{B(g,mx+s*mw/4,d/2-.15-.25,.48,mw/2-.14,.34,.13,'#fff').material=cvTex(s>0?'ben':'jack',s>0?ben:jack)});
-const hb=d/2-.07,HH=1.0;[-1,1].forEach(side=>{const cx=side*w/4;[-1,0,1].forEach(i=>B(g,cx+i*(w/4-.05),hb,0,.1,.12,HH,pd));for(let k=0;k<5;k++)B(g,cx,hb-.065,.06+k*(HH-.12)/4,w/2-.02,.02,.1,k%2?'#C29A63':pw)});B(g,0,hb,HH,w,.14,.02,pw);[-1,-.5,0,.5,1].forEach(i=>B(g,i*(w/2-.03),hb,HH+.02,.03,.14,.09,pw));B(g,0,hb-.065,HH+.02,w,.015,.09,pw);
-B(g,.1-w/4,hb,1.11,.12,.1,.03,'#2b2b2b');B(g,.1-w/4,hb,1.14,.02,.02,.22,'#2b2b2b');B(g,.16-w/4,hb-.02,1.33,.12,.08,.08,'#2b2b2b');break}
+pallet(0,my-md/4,mw,md/2,0,.145);pallet(0,my+md/4,mw,md/2,0,.145);pallet(0,my-md/4,mw,md/2,.145,.145);pallet(0,my+md/4,mw,md/2,.145,.145);
+const sw=(w-mw)/2;if(sw>.2)[-1,1].forEach(s=>{const nx=s*(mw/2+sw/2),ny=d/2-HB-.4;pallet(nx,ny,sw,.8,0,.145);pallet(nx,ny,sw,.8,.145,.145)});
+B(g,0,my,.29,mw,md,.2,'#8E9095');B(g,mw/4,my-.25,.49,mw/2-.02,md*.6,.06,'#E3E6E9').material=cvTex('ben',ben);B(g,-mw/4,my-.25,.49,mw/2-.02,md*.6,.06,'#C9534C').material=cvTex('jack',jack);
+[-1,1].forEach(s=>{B(g,s*mw/4,d/2-HB-.28,.49,mw/2-.14,.34,.13,'#fff').material=cvTex(s>0?'ben':'jack',s>0?ben:jack)});
+const hb=d/2-HB/2,HH=.82;[-1,1].forEach(side=>{const cx=side*w/4;[-1,0,1].forEach(i=>B(g,cx+i*(w/4-.05),hb,0,.1,HB,HH,pd));for(let k=0;k<5;k++)B(g,cx,hb-HB/2-.01,.04+k*(HH-.13)/4,w/2-.02,.02,.1,k%2?'#C29A63':pw)});
+B(g,0,hb,HH,w,HB+.02,.02,pw);[-1,-.5,0,.5,1].forEach(i=>B(g,i*(w/2-.03),hb,HH+.02,.03,HB+.02,.09,pw));B(g,0,hb-HB/2,HH+.02,w,.015,.09,pw);B(g,0,hb+HB/2,HH+.02,w,.015,.09,pw);
+B(g,.05,hb,HH+.11,.12,.1,.03,'#26332B');B(g,.05,hb,HH+.14,.02,.02,.2,'#26332B');B(g,.1,hb-.02,HH+.3,.12,.08,.08,'#26332B');B(g,-.25,hb,HH+.11,.14,.1,.08,'#E8E2D4');B(g,.4,hb,HH+.11,.2,.12,.04,'#F2EEE6');break}
 case'dining_table':C(g,0,0,h-.05,w/2,.05,c);legs(g,.5,.5,h-.05,.06,a,.03);break;
 case'coffee_table':case'nightstand':B(g,0,0,h-.05,w,d,.05,c);legs(g,w,d,h-.05,.06,c);if(it.kind==='nightstand'){B(g,0,0,.12,w-.04,d-.04,.03,c);B(g,0,0,h,.14,.14,.22,a)}break;
 case'chair':B(g,0,0,.42,w,d,.05,c);B(g,0,-(d/2-.02),.47,w,.04,h-.47,c);legs(g,w,d,.42,.04,c,.03);break;
