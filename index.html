@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Model bytu</title>
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f6fd9"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Model bytu"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Interaktivní 3D model a půdorys bytu ve čtyřech verzích: prázdný byt, současný stav, plán přestavby a návrh s novým nábytkem. Nábytek lze vybírat, posouvat, otáčet, přidávat a odebírat. Svěží modrý plánovač interiéru podobný jednoduchým aplikacím na návrh bytu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -324,7 +325,7 @@ let a=0;op.forEach(([o0,o1,z1,z2])=>{pc(a,o0,0,h);if(z1>0)pc(o0,o1,0,Math.min(z1
 if(!low.W)WIN.forEach(([a,b,z1,z2,cc])=>{B(wallG,.09,(a+b)/2,z1,.04,b-a,z2-z1,'#B7D7EA').material=glass;B(wallG,.13,a-.02,.12,.05,.22,2.5,cc);B(wallG,.13,b+.02,.12,.05,.22,2.5,cc)});need=true}
 function cutaway(){const vx=cam.position.x-ctl.target.x,vz=cam.position.z-ctl.target.z,l=Math.hypot(vx,vz)||1,dx=vx/l,dz=vz/l;const low={S:dz>.2,N:dz<-.2,E:dx>.2,W:dx<-.2};const k=JSON.stringify(low);if(k!==cutKey){cutKey=k;buildWalls(low)}}
 const furG=new THREE.Group();sc.add(furG);let pick=[];
-const legs=(g,w,d,z,s,c,i=.04)=>[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>B(g,a*(w/2-i),b*(d/2-i),0,s,s,z,c));
+let MIR,MIRH;const legs=(g,w,d,z,s,c,i=.04)=>[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>B(g,a*(w/2-i),b*(d/2-i),0,s,s,z,c));
 function piece(it){const g=new THREE.Group(),{w,d,h}=it,c=it.color,a=it.accent||'#555';
 switch(it.kind){
 case'sofa':B(g,0,.11,.08,w-.44,d-.22,.36,c);B(g,0,-(d/2-.11),.08,w,.22,h-.08,c);[-1,1].forEach(s=>B(g,s*(w/2-.11),0,.08,.22,d,.5,c));legs(g,w,d,.08,.05,'#cdbfa8',.08);B(g,-w/2+.5,-d/2+.33,.44,.42,.14,.36,a);break;
@@ -351,9 +352,9 @@ const ty=1.45*Math.cos(tl),tz=yb-1.45*Math.sin(tl)-.03,bz=-d/2+.02,Lg=Math.hypot
 case'drawers':[-1,1].forEach(s=>B(g,s*(w/2-.011),0,0,.022,d,h-.025,a));B(g,0,0,h-.025,w+.01,d+.01,.025,a);B(g,0,-d/2+.006,0,w-.04,.012,h-.03,'#d8ceb2');{const dh=(h-.07)/3;for(let k=0;k<3;k++){const z=.05+k*dh;B(g,0,d/2-.012,z,w-.05,.02,dh-.012,c);B(g,0,d/2+.006,z+dh*.72,w*.72,.016,.016,'#b9bdc3')}}B(g,0,0,0,w-.05,d-.04,.05,'#8a6a4c');break;
 case'tvshelf':{const bk='#8B4423';[-1,1].forEach(s=>B(g,s*(w/2-.01),0,0,.02,d,h,c));B(g,0,0,h-.02,w,d,.02,c);B(g,0,0,0,w,d,.07,c);B(g,0,-d/2+.006,.07,w-.04,.012,h-.09,bk);[.36,.76,1.2].forEach(z=>B(g,0,0,z,w-.04,d-.02,.022,c));
 B(g,0,.02,.79,.64,.05,.38,a);B(g,0,0,.785,.2,.12,.01,'#333');B(g,-.15,0,.385,.3,.26,.08,'#cfd2d6');B(g,.16,0,.385,.3,.26,.08,'#cfd2d6');B(g,-.15,0,.47,.3,.26,.08,'#c4c7cc');B(g,0,0,1.225,.5,.2,.12,'#c94f3d');B(g,-.36+.05,0,h,.1,.18,.32,'#bfc3c8');B(g,.36-.05,0,h,.1,.18,.32,'#bfc3c8');B(g,0,0,h,.32,.16,.22,'#e9dcc1')}break;
-case'slidewardrobe':{const dk='#8E5626',ft=.03;B(g,0,0,.07,w,d,h-.07,c);B(g,0,0,0,w-.04,d-.04,.07,dk);B(g,0,0,h-.13,w+.04,d+.04,.13,dk);
+case'slidewardrobe':{if(!window._mir){window._mir=1;MIR=new THREE.MeshPhongMaterial({color:'#d6e6ee',specular:0xffffff,shininess:120,emissive:0x203038});MIRH=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55})}const dk='#8E5626',ft=.03;B(g,0,0,.07,w,d,h-.07,c);B(g,0,0,0,w-.04,d-.04,.07,dk);B(g,0,0,h-.13,w+.04,d+.04,.13,dk);
 [-1,1].forEach(s=>B(g,s*(w/2-.015),d/2+.012,.07,.03,.025,h-.2,dk));const pw=(w-.06)/3,zh=h-.24;
-[-1,0,1].forEach(k=>{const mid=k===0,x=k*pw,yz=mid?d/2+.008:d/2+.03;if(mid){B(g,x,yz,.09,pw,ft,zh,dk);B(g,x,yz+.016,.13,pw-.06,.006,zh-.08,a)}else{B(g,x+(k<0?.02:-.02),yz,.09,pw+.04,ft,zh,c);for(let i=0;i<5;i++)B(g,x+(k<0?.02:-.02)-pw/2+.08+i*(pw-.12)/4,yz+.016,.12,.006,.004,zh-.06,i%2?'#9A6230':'#B47A40');B(g,x+(k<0?.02:-.02)-k*(pw/2-.04),yz+.02,.95,.015,.01,.3,dk)}});break}
+[-1,0,1].forEach(k=>{const mid=k===0,x=k*pw,yz=mid?d/2+.008:d/2+.03;if(mid){B(g,x,yz,.09,pw,ft,zh,dk);const m=B(g,x,yz+.016,.13,pw-.06,.006,zh-.08,a);m.material=MIR;const hl=B(g,x-pw*.18,yz+.02,.5,.05,.002,zh*.55,'#ffffff');hl.material=MIRH;hl.rotation.z=.12;const hl2=B(g,x-pw*.05,yz+.02,.6,.025,.002,zh*.45,'#ffffff');hl2.material=MIRH;hl2.rotation.z=.12}else{B(g,x+(k<0?.02:-.02),yz,.09,pw+.04,ft,zh,c);for(let i=0;i<5;i++)B(g,x+(k<0?.02:-.02)-pw/2+.08+i*(pw-.12)/4,yz+.016,.12,.006,.004,zh-.06,i%2?'#9A6230':'#B47A40');B(g,x+(k<0?.02:-.02)-k*(pw/2-.04),yz+.02,.95,.015,.01,.3,dk)}});break}
 case'wardrobe':B(g,0,0,0,w,d,h,c);{const n=Math.max(2,Math.round(w/.6));for(let k=1;k<n;k++)B(g,-w/2+k*w/n,d/2+.003,.06,.012,.008,h-.12,'#8a6d4b');for(let k=0;k<n;k++)B(g,-w/2+(k+.5)*w/n+(k%2?-.08:.08)*(w/n),d/2+.012,.95,.02,.02,.22,'#6b5235');B(g,0,0,h-.01,w+.02,d+.02,.03,'#bba98c')}break;
 case'dogbed':B(g,0,0,0,w,d,.08,c);[-1,1].forEach(s=>{B(g,s*(w/2-.06),0,.08,.12,d,h-.08,c);B(g,0,s*(d/2-.06),.08,w,.12,h-.08,c)});B(g,0,0,.08,w-.24,d-.24,.07,a);break;
 default:B(g,0,0,0,w,d,h,c)}
