@@ -29,7 +29,7 @@ button{cursor:pointer}
 .b3{width:90px;height:90px;background:#ffffff;left:46%;top:-40px;opacity:.18;animation-duration:15s}
 @keyframes fl{to{transform:translate(-30px,24px) scale(1.12)}}
 .top{padding:24px 16px 28px;margin-bottom:14px}
-.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,32,58,.05)}
+.vers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,32,58,.05)}
 .vers button{border:0;background:none;border-radius:12px;min-height:46px;padding:6px 8px;font-weight:700;font-size:15px;line-height:1.2;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
 .vers button.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px rgba(31,95,214,.3)}
 @media(max-width:420px){.vers button{font-size:14px;padding:6px 4px}}
@@ -119,7 +119,7 @@ body.locked{overflow:hidden}
 <h1>Model bytu</h1></div></header>
 <main>
 <nav class="vers" aria-label="Verze bytu">
-<button data-v="now" class="on">Nynější stav</button><button data-v="navrh">SKR představa</button><button data-v="filip">FKR představa</button>
+<button data-v="now" class="on">Nynější stav</button><button data-v="navrh">SKR představa</button><button data-v="filip">FKR představa</button><button data-v="final">Finální ✓</button>
 </nav>
 <div class="toolbar">
 <div class="seg" role="group" aria-label="Pohled"><button id="v3" class="on">3D model</button><button id="v2">Půdorys</button></div>
@@ -189,21 +189,21 @@ const $=id=>document.getElementById(id);
 const SB_URL='https://tnjudqhvwrbxnkjrdzer.supabase.co',SB_KEY='sb_publishable_AeSX_H78iz_zx0Wu4WgLYg_xDaYUPTG';
 const SB=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 const COL={navrh:'skr',filip:'fkr'},VER={now:'now',skr:'navrh',fkr:'filip',skr0:'d_navrh',fkr0:'d_filip'};
-let NOW=[];const store={navrh:[],filip:[]},DEFS={navrh:[],filip:[]};
+let NOW=[],FINAL=[];const store={navrh:[],filip:[]},DEFS={navrh:[],filip:[]};
 let PIN=(()=>{try{return localStorage.getItem('byt-pin')||''}catch(e){return ''}})();
 let ver='now',view='3d',sel=null,syncState='wait',pendingLoad=false,loadT=0;
 const editable=()=>ver==='navrh'||ver==='filip';
 const canEdit=editable;
-const list=()=>ver==='now'?NOW:store[ver];
+const list=()=>ver==='now'?NOW:ver==='final'?FINAL:store[ver];
 const byN=(a,b)=>(a.n??0)-(b.n??0);
-function setData(rows){const by={now:[],skr:[],fkr:[],skr0:[],fkr0:[]};rows.forEach(r=>{if(by[r.ver])by[r.ver].push(Object.assign({},r.data))});Object.values(by).forEach(a=>a.sort(byN));
-NOW=by.now;store.navrh=by.skr;store.filip=by.fkr;DEFS.navrh=by.skr0;DEFS.filip=by.fkr0;try{localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}
+function setData(rows){const by={now:[],skr:[],fkr:[],skr0:[],fkr0:[],final:[]};rows.forEach(r=>{if(by[r.ver])by[r.ver].push(Object.assign({},r.data))});Object.values(by).forEach(a=>a.sort(byN));
+NOW=by.now;FINAL=by.final;store.navrh=by.skr;store.filip=by.fkr;DEFS.navrh=by.skr0;DEFS.filip=by.fkr0;try{localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}
 if(sel&&!list().find(i=>i.id===sel))sel=null}
-const local=()=>{try{const rows=[];[['now',NOW],['skr',store.navrh],['fkr',store.filip],['skr0',DEFS.navrh],['fkr0',DEFS.filip]].forEach(([v,a])=>a.forEach(d=>rows.push({ver:v,id:d.id,data:d})));localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}};
+const local=()=>{try{const rows=[];[['now',NOW],['final',FINAL],['skr',store.navrh],['fkr',store.filip],['skr0',DEFS.navrh],['fkr0',DEFS.filip]].forEach(([v,a])=>a.forEach(d=>rows.push({ver:v,id:d.id,data:d})));localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}};
 const clean=it=>{const o={};for(const k of ['id','name','kind','x','y','w','d','h','rot','color','accent','filip','fixed','n'])if(it[k]!==undefined)o[k]=it[k];return o};
 function setSync(st){syncState=st;const e=$('sync');if(!e)return;e.hidden=!editable();e.className='sync '+st;e.textContent=st==='ok'?'Sdíleno, změny se ukládají pro oba':st==='err'?'Neuloženo, zkontroluj připojení':st==='wait'?'Připojuji…':'Bez připojení, změny zůstanou jen tady'}
 let chan=null;const ping=()=>{if(chan)chan.send({type:'broadcast',event:'changed',payload:{}})};
-function lockout(){PIN='';try{localStorage.removeItem('byt-pin');localStorage.removeItem('byt-cache')}catch(x){}NOW=[];store.navrh=[];store.filip=[];showGate(true)}
+function lockout(){PIN='';try{localStorage.removeItem('byt-pin');localStorage.removeItem('byt-cache')}catch(x){}NOW=[];FINAL=[];store.navrh=[];store.filip=[];showGate(true)}
 function rpcDone(error){if(error){if(/bad pin/.test(error.message||''))lockout();else setSync('err')}else{setSync('ok');ping()}}
 function save(it,del){if(!canEdit())return;local();if(!SB||!COL[ver]||!it)return;(del?SB.rpc('byt_delete',{p_pin:PIN,p_ver:COL[ver],p_id:it.id}):SB.rpc('byt_save',{p_pin:PIN,p_ver:COL[ver],p_id:it.id,p_data:clean(it)})).then(({error})=>rpcDone(error))}
 async function saveAll(k){if(!SB||!COL[k])return;const {error}=await SB.rpc('byt_reset',{p_pin:PIN,p_ver:COL[k]});rpcDone(error);if(!error)loadAll()}
