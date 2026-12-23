@@ -200,7 +200,7 @@ function setData(rows){const by={now:[],skr:[],fkr:[],skr0:[],fkr0:[],final:[]};
 NOW=by.now;FINAL=by.final;store.navrh=by.skr;store.filip=by.fkr;DEFS.navrh=by.skr0;DEFS.filip=by.fkr0;try{localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}
 if(sel&&!list().find(i=>i.id===sel))sel=null}
 const local=()=>{try{const rows=[];[['now',NOW],['final',FINAL],['skr',store.navrh],['fkr',store.filip],['skr0',DEFS.navrh],['fkr0',DEFS.filip]].forEach(([v,a])=>a.forEach(d=>rows.push({ver:v,id:d.id,data:d})));localStorage.setItem('byt-cache',JSON.stringify(rows))}catch(e){}};
-const clean=it=>{const o={};for(const k of ['id','name','kind','x','y','w','d','h','rot','color','accent','filip','fixed','n'])if(it[k]!==undefined)o[k]=it[k];return o};
+const clean=it=>{const o={};for(const k of ['id','name','kind','x','y','w','d','h','rot','color','accent','filip','fixed','n','pose'])if(it[k]!==undefined)o[k]=it[k];return o};
 function setSync(st){syncState=st;const e=$('sync');if(!e)return;e.hidden=!editable();e.className='sync '+st;e.textContent=st==='ok'?'Sdíleno, změny se ukládají pro oba':st==='err'?'Neuloženo, zkontroluj připojení':st==='wait'?'Připojuji…':'Bez připojení, změny zůstanou jen tady'}
 let chan=null;const ping=()=>{if(chan)chan.send({type:'broadcast',event:'changed',payload:{}})};
 function lockout(){PIN='';try{localStorage.removeItem('byt-pin');localStorage.removeItem('byt-cache')}catch(x){}NOW=[];FINAL=[];store.navrh=[];store.filip=[];showGate(true)}
